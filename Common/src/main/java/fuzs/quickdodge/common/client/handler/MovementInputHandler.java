@@ -73,10 +73,6 @@ public class MovementInputHandler {
 
     private static void handleDodge(LocalPlayer player, DodgeDirection dodgeDirection) {
         if (dodgingCooldown == 0 && isAbleToDodge(player)) {
-            // TODO add back feathers and do this on the server
-            int dodgeCost = player.onGround() ? QuickDodge.CONFIG.get(ServerConfig.class).dodgeCost :
-                    QuickDodge.CONFIG.get(ServerConfig.class).dodgeCostWhilstAirborne;
-
             Vec3 vec3 = getMoveVector(player, dodgeDirection);
             // we do not need Entity::push, as this is on the client
             player.setDeltaMovement(player.getDeltaMovement()
@@ -109,7 +105,7 @@ public class MovementInputHandler {
         } else if (player.getAbilities().flying || player.isFallFlying() || player.isAutoSpinAttack()) {
             return false;
         } else {
-            return true;
+            return DodgeEffectsHandler.hasEnoughFoodToDodge(player);
         }
     }
 }

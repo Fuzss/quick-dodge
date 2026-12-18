@@ -29,6 +29,10 @@ public record ServerboundTriggerDodgeMessage(DodgeDirection dodgeDirection) impl
             public void accept(Context context) {
                 ServerLevel serverLevel = context.level();
                 ServerPlayer serverPlayer = context.player();
+                if (!DodgeEffectsHandler.hasEnoughFoodToDodge(serverPlayer)) {
+                    return;
+                }
+
                 if (QuickDodge.CONFIG.get(ServerConfig.class).dodgeSound) {
                     serverLevel.playSound(null,
                             serverPlayer,
@@ -44,6 +48,7 @@ public record ServerboundTriggerDodgeMessage(DodgeDirection dodgeDirection) impl
 
                 serverPlayer.setInvulnerableTime(Math.max(serverPlayer.getInvulnerableTime(),
                         QuickDodge.CONFIG.get(ServerConfig.class).invincibilityTicks));
+                serverPlayer.causeFoodExhaustion(DodgeEffectsHandler.getDodgeExhaustion(serverPlayer));
                 DodgeEffectsHandler.setDodging(serverPlayer);
                 MessageSender.broadcast(PlayerSet.nearPlayer(serverPlayer),
                         new ClientboundPlayDodgeAnimationMessage(serverPlayer.getId(),

@@ -3,8 +3,10 @@ package fuzs.quickdodge.common.handler;
 import fuzs.puzzleslib.common.api.item.v2.EnchantingHelper;
 import fuzs.quickdodge.common.QuickDodge;
 import fuzs.quickdodge.common.attachment.DodgeData;
+import fuzs.quickdodge.common.config.CommonConfig;
 import fuzs.quickdodge.common.config.ServerConfig;
 import fuzs.quickdodge.common.init.ModAttachmentTypes;
+import fuzs.quickdodge.common.init.ModAttributes;
 import fuzs.quickdodge.common.init.ModEnchantmentEffectComponentTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -104,8 +106,7 @@ public class DodgeEffectsHandler {
 
     public static void setDodging(Player player) {
         if (QuickDodge.CONFIG.get(ServerConfig.class).shrinkSizeWhilstDodging) {
-            DodgeData.Mutable mutable = ModAttachmentTypes.DODGE_DATA.getOrDefault(player, DodgeData.DEFAULT)
-                    .mutable();
+            DodgeData.Mutable mutable = ModAttachmentTypes.DODGE_DATA.getOrDefault(player, DodgeData.DEFAULT).mutable();
             mutable.setRemainingDodgeTicks(DODGE_MOMENTUM_TICKS);
             mutable.setOriginalBoundingBox(player.getBoundingBox());
             ModAttachmentTypes.DODGE_DATA.set(player, mutable.toImmutable());
@@ -114,5 +115,24 @@ public class DodgeEffectsHandler {
 
     public static boolean isDodging(Player player) {
         return ModAttachmentTypes.DODGE_DATA.getOrDefault(player, DodgeData.DEFAULT).isDodging();
+    }
+
+    /**
+     * @see Player#hasEnoughFoodToDoExhaustiveManoeuvres()
+     */
+    public static boolean hasEnoughFoodToDodge(Player player) {
+        return player.getFoodData().hasEnoughFood() || player.getAbilities().mayfly;
+    }
+
+    public static float getDodgeExhaustion(Player player) {
+        double baseDodgeStrength = QuickDodge.CONFIG.get(CommonConfig.class).dodgeStrength;
+        double exhaustion = QuickDodge.CONFIG.get(ServerConfig.class).dodgeExhaustion;
+        if (baseDodgeStrength > 0.0) {
+            exhaustion *= player.getAttributeValue(ModAttributes.DODGE_STRENGTH) / baseDodgeStrength;
+        } else {
+            exhaustion = 0.0;
+        }
+
+        return (float) Math.max(0.0, exhaustion);
     }
 }

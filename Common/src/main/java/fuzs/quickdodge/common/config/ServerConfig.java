@@ -8,12 +8,9 @@ public class ServerConfig implements ConfigCore {
     @Config(description = "How many ticks it takes after dodging before you can dodge again.")
     @Config.IntRange(min = 0)
     public int cooldownTime = 20;
-    @Config(description = "How many feathers it costs to dodge.")
-    @Config.IntRange(min = 0)
-    public int dodgeCost = 2;
-    @Config(description = "How many feathers it costs to dodge while airborne")
-    @Config.IntRange(min = 0)
-    public int dodgeCostWhilstAirborne = 4;
+    @Config(description = "How much exhaustion dodging costs. Every 4 exhaustion drains one saturation or food point. Scales with dodge strength.")
+    @Config.DoubleRange(min = 0.0, max = 40.0)
+    public double dodgeExhaustion = 2.0;
     @Config(description = "How many ticks the player is invincible for after dodging.")
     public int invincibilityTicks = DodgeEffectsHandler.DODGE_ANIMATION_TICKS;
     @Config(description = "Shrink the player size, allowing to pass through one block tall gaps via dodging.")
