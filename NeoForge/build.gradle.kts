@@ -13,5 +13,9 @@ configurations.configureEach {
 
 dependencies {
     modApi(sharedLibs.puzzleslib.neoforge)
-    api(sharedLibs.playeranimationlibrary.neoforge)
+    api(sharedLibs.playeranimationlibrary.neoforge) {
+        capabilities {
+            requireCapability(sharedLibs.playeranimationlibrary.capability.neoforge.get().module.toString())
+        }
+    }
 }

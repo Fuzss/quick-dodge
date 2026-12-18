@@ -13,7 +13,12 @@ configurations.configureEach {
 
 dependencies {
     modCompileOnlyApi(sharedLibs.puzzleslib.common)
-    compileOnlyApi(sharedLibs.bundles.playeranimationlibrary.common)
+    compileOnlyApi(sharedLibs.playeranimationlibrarycore.common)
+    compileOnlyApi(sharedLibs.playeranimationlibrary.common) {
+        capabilities {
+            requireCapability(sharedLibs.playeranimationlibrary.capability.common.get().module.toString())
+        }
+    }
 }
 
 multiloader {

@@ -4,7 +4,8 @@ import fuzs.puzzleslib.common.api.item.v2.EnchantingHelper;
 import fuzs.quickdodge.common.QuickDodge;
 import fuzs.quickdodge.common.attachment.DodgeData;
 import fuzs.quickdodge.common.config.ServerConfig;
-import fuzs.quickdodge.common.init.ModRegistry;
+import fuzs.quickdodge.common.init.ModAttachmentTypes;
+import fuzs.quickdodge.common.init.ModEnchantmentEffectComponentTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,16 +26,16 @@ public class DodgeEffectsHandler {
     public static final int DODGE_ANIMATION_TICKS = 15;
 
     public static void onStartPlayerTick(Player player) {
-        DodgeData dodgeData = ModRegistry.DODGE_DATA_ATTACHMENT_TYPE.getOrDefault(player, DodgeData.DEFAULT);
+        DodgeData dodgeData = ModAttachmentTypes.DODGE_DATA.getOrDefault(player, DodgeData.DEFAULT);
         if (dodgeData.isDodging()) {
             DodgeData.Mutable mutable = dodgeData.mutable();
             mutable.setOriginalBoundingBox(player.getBoundingBox());
-            ModRegistry.DODGE_DATA_ATTACHMENT_TYPE.set(player, mutable.toImmutable());
+            ModAttachmentTypes.DODGE_DATA.set(player, mutable.toImmutable());
         }
     }
 
     public static void onPlayerTickEnd(Player player) {
-        DodgeData dodgeData = ModRegistry.DODGE_DATA_ATTACHMENT_TYPE.getOrDefault(player, DodgeData.DEFAULT);
+        DodgeData dodgeData = ModAttachmentTypes.DODGE_DATA.getOrDefault(player, DodgeData.DEFAULT);
         if (dodgeData.isDodging()) {
             DodgeData.Mutable mutable = dodgeData.mutable();
             mutable.decrementRemainingDodgeTicks();
@@ -47,7 +48,7 @@ public class DodgeEffectsHandler {
                 mutable.setOriginalBoundingBox(null);
             }
 
-            ModRegistry.DODGE_DATA_ATTACHMENT_TYPE.set(player, mutable.toImmutable());
+            ModAttachmentTypes.DODGE_DATA.set(player, mutable.toImmutable());
         }
     }
 
@@ -58,7 +59,7 @@ public class DodgeEffectsHandler {
         AABB aABB = boundingBoxBeforeBash.minmax(player.getBoundingBox());
         // we need this on the client, so it has to be an unfiltered value
         int entityBashingBonus = (int) EnchantingHelper.getUnfilteredValueEffectBonus(player,
-                ModRegistry.ENTITY_BASHING_ENCHANTMENT_EFFECT_COMPONENT_TYPE.value());
+                ModEnchantmentEffectComponentTypes.ENTITY_BASHING.value());
         if (dodgeData.bashedEntityIds().size() < entityBashingBonus) {
             List<Entity> list = player.level().getEntities(player, aABB);
             if (!list.isEmpty()) {
@@ -68,7 +69,7 @@ public class DodgeEffectsHandler {
                             int bashingDamageBonus = (int) EnchantingHelper.getEntityFilteredValueEffectBonus(
                                     serverLevel,
                                     player,
-                                    ModRegistry.BASHING_DAMAGE_ENCHANTMENT_EFFECT_COMPONENT_TYPE.value());
+                                    ModEnchantmentEffectComponentTypes.BASHING_DAMAGE.value());
                             attackEntityWithDamage(player, entity, bashingDamageBonus);
                         }
                         dodgeData.addBashedEntityId(entity.getId());
@@ -103,15 +104,15 @@ public class DodgeEffectsHandler {
 
     public static void setDodging(Player player) {
         if (QuickDodge.CONFIG.get(ServerConfig.class).shrinkSizeWhilstDodging) {
-            DodgeData.Mutable mutable = ModRegistry.DODGE_DATA_ATTACHMENT_TYPE.getOrDefault(player, DodgeData.DEFAULT)
+            DodgeData.Mutable mutable = ModAttachmentTypes.DODGE_DATA.getOrDefault(player, DodgeData.DEFAULT)
                     .mutable();
             mutable.setRemainingDodgeTicks(DODGE_MOMENTUM_TICKS);
             mutable.setOriginalBoundingBox(player.getBoundingBox());
-            ModRegistry.DODGE_DATA_ATTACHMENT_TYPE.set(player, mutable.toImmutable());
+            ModAttachmentTypes.DODGE_DATA.set(player, mutable.toImmutable());
         }
     }
 
     public static boolean isDodging(Player player) {
-        return ModRegistry.DODGE_DATA_ATTACHMENT_TYPE.getOrDefault(player, DodgeData.DEFAULT).isDodging();
+        return ModAttachmentTypes.DODGE_DATA.getOrDefault(player, DodgeData.DEFAULT).isDodging();
     }
 }

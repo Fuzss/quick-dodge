@@ -2,7 +2,7 @@ package fuzs.quickdodge.common.data.tags;
 
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
-import fuzs.quickdodge.common.init.ModRegistry;
+import fuzs.quickdodge.common.init.ModEnchantments;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.EnchantmentTags;
@@ -17,8 +17,8 @@ public class ModEnchantmentTagsProvider extends AbstractTagsProvider<Enchantment
     @Override
     public void addTags(HolderLookup.Provider registries) {
         this.tag(EnchantmentTags.NON_TREASURE)
-                .add(ModRegistry.FLEETFOOT_ENCHANTMENT,
-                        ModRegistry.AIRSTRIDE_ENCHANTMENT,
-                        ModRegistry.SHOCKSTEP_ENCHANTMENT);
+                .add(ModEnchantments.FLEETFOOT,
+                        ModEnchantments.AIRSTRIDE,
+                        ModEnchantments.SHOCKSTEP);
     }
 }

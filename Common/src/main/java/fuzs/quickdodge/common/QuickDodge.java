@@ -9,6 +9,7 @@ import fuzs.quickdodge.common.config.ClientConfig;
 import fuzs.quickdodge.common.config.CommonConfig;
 import fuzs.quickdodge.common.config.ServerConfig;
 import fuzs.quickdodge.common.handler.DodgeEffectsHandler;
+import fuzs.quickdodge.common.init.ModAttributes;
 import fuzs.quickdodge.common.init.ModRegistry;
 import fuzs.quickdodge.common.network.ClientboundPlayDodgeAnimationMessage;
 import fuzs.quickdodge.common.network.ServerboundTriggerDodgeMessage;
@@ -48,7 +49,7 @@ public class QuickDodge implements ModConstructor {
     @Override
     public void onRegisterEntityAttributes(EntityAttributesContext context) {
         context.registerAttribute(EntityTypes.PLAYER,
-                ModRegistry.DODGE_STRENGTH_ATTRIBUTE,
+                ModAttributes.DODGE_STRENGTH,
                 QuickDodge.CONFIG.get(CommonConfig.class).dodgeStrength);
     }
 

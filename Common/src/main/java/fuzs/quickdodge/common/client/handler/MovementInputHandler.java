@@ -6,7 +6,8 @@ import fuzs.quickdodge.common.QuickDodge;
 import fuzs.quickdodge.common.config.ClientConfig;
 import fuzs.quickdodge.common.config.ServerConfig;
 import fuzs.quickdodge.common.handler.DodgeEffectsHandler;
-import fuzs.quickdodge.common.init.ModRegistry;
+import fuzs.quickdodge.common.init.ModAttributes;
+import fuzs.quickdodge.common.init.ModEnchantmentEffectComponentTypes;
 import fuzs.quickdodge.common.network.ServerboundTriggerDodgeMessage;
 import fuzs.quickdodge.common.util.DodgeDirection;
 import net.minecraft.client.player.ClientInput;
@@ -93,13 +94,13 @@ public class MovementInputHandler {
         float blockFriction = player.level().getBlockState(blockPos).getBlock().getFriction();
         float frictionInfluencedSpeed = player.getFrictionInfluencedSpeed(blockFriction);
         return Entity.getInputVector(new Vec3(dodgeDirection.getLeftImpulse(), 0.0, dodgeDirection.getForwardImpulse()),
-                frictionInfluencedSpeed * (float) player.getAttributeValue(ModRegistry.DODGE_STRENGTH_ATTRIBUTE),
+                frictionInfluencedSpeed * (float) player.getAttributeValue(ModAttributes.DODGE_STRENGTH),
                 player.getYRot());
     }
 
     private static boolean isAbleToDodge(Player player) {
         if (!player.onGround() && !EnchantingHelper.has(player,
-                ModRegistry.DODGE_WHILST_AIRBORNE_ENCHANTMENT_EFFECT_COMPONENT_TYPE.value())) {
+                ModEnchantmentEffectComponentTypes.DODGE_WHILST_AIRBORNE.value())) {
             return false;
         } else if (player.isPassenger() || player.isSleeping() || player.hasEffect(MobEffects.BLINDNESS)) {
             return false;

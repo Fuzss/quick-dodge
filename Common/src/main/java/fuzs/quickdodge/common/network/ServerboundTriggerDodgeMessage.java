@@ -7,7 +7,7 @@ import fuzs.puzzleslib.common.api.network.v4.message.play.ServerboundPlayMessage
 import fuzs.quickdodge.common.QuickDodge;
 import fuzs.quickdodge.common.config.ServerConfig;
 import fuzs.quickdodge.common.handler.DodgeEffectsHandler;
-import fuzs.quickdodge.common.init.ModRegistry;
+import fuzs.quickdodge.common.init.ModSoundEvents;
 import fuzs.quickdodge.common.util.DodgeDirection;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -32,7 +32,7 @@ public record ServerboundTriggerDodgeMessage(DodgeDirection dodgeDirection) impl
                 if (QuickDodge.CONFIG.get(ServerConfig.class).dodgeSound) {
                     serverLevel.playSound(null,
                             serverPlayer,
-                            ModRegistry.DODGE_SOUND_EVENT.value(),
+                            ModSoundEvents.DODGE.value(),
                             SoundSource.PLAYERS,
                             1.0F,
                             4.0F + serverLevel.getRandom().nextFloat());

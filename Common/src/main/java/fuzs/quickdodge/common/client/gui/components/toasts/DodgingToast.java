@@ -7,10 +7,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.toasts.TutorialToast;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.tutorial.Tutorial;
 import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
@@ -70,8 +70,8 @@ public class DodgingToast extends TutorialToast {
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, Font font, long visibilityTime) {
         // Copied from the super method while replacing the icon render call.
         int height = this.height();
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_SPRITE, 0, 0, this.width(), height);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, DODGE_SPRITE, 6, 6, 20, 20);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND_SPRITE, 0, 0, this.width(), height);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, DODGE_SPRITE, 6, 6, 20, 20);
         int textHeight = this.lines.size() * 11;
         int textTop = 7 + (this.contentHeight() - textHeight) / 2;
         for (int l = 0; l < this.lines.size(); l++) {
